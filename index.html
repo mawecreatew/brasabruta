@@ -465,6 +465,7 @@ if (!reduce) { splitWords(h1); h1.style.animation = 'none'; }
         <input type="radio" name="pag" id="pDin" value="Dinheiro"><label for="pDin">Dinheiro</label>
       </div>
       <label class="fld" id="trocoBox" hidden><span>Troco para quanto?</span><input id="cTroco" inputmode="decimal" placeholder="Ex.: 50 (deixe vazio se não precisar)"></label>
+      <p class="fee-note" style="background:var(--branco);border:1px solid var(--linha);border-radius:14px;padding:12px 14px">Nos fins de semana e horários de pico, a entrega e a retirada podem atrasar um pouco. Depois que o preparo começa, o pedido não pode ser cancelado.</p>
       <label class="fld"><span>Observação do pedido</span><textarea id="cObs" rows="2" placeholder="Alguma coisa que a gente precisa saber?"></textarea></label>
     </form>
   </div>
@@ -715,35 +716,52 @@ function updateTotals(){
   $('subVal').textContent = brl(sub);
   $('feeVal').textContent = !ent ? '' : !bairro() ? 'escolha o bairro' : bairro().t == null ? 'a combinar' : brl(f);
   $('cartTotal').textContent = brl(sub + f);
-  $('sendOrder').href = 'https://wa.me/' + ZAP + '?text=' + encodeURIComponent(cart.length ? orderText() : 'Olá, quero fazer um pedido!');
+  $('sendOrder').href = 'https://api.whatsapp.com/send?phone=' + ZAP + '&text=' + encodeURIComponent(cart.length ? orderText() : 'Olá, quero fazer um pedido!');
 }
+const ORDER_ID = String(Math.floor(1000 + Math.random() * 9000));
+const LINE = '------------------------------';
 const orderText = () => {
   const ent = modo() === 'entrega', b = bairro(), f = fee();
-  const L = ['*Novo pedido: Brasa Bruta*', ''];
-  if ($('cName').value.trim()) L.push('*Cliente:* ' + $('cName').value.trim(), '');
-  L.push('*Itens*');
+  const nome = $('cName').value.trim();
+  const L = [];
+  L.push('Olá, Brasa Bruta! Quero fazer um pedido 🍔', '');
+  L.push('*Pedido #' + ORDER_ID + '*');
+  L.push(LINE, '▶️ *TOTAL: ' + brl(subtotal() + f) + '*', LINE, '');
+  L.push('🍔 *ITENS*', '');
   cart.forEach(c => {
-    L.push(`${c.qty}x ${c.name}: ${brl(unit(c) * c.qty)}`);
-    c.extras.forEach(x => L.push(`   + ${x.n}`));
+    L.push(`${c.qty}x ${c.name} (${brl(c.price)})`);
+    c.extras.forEach(x => L.push(`   + ${x.n} (${brl(x.p)})`));
     if (c.obs) L.push(`   Obs.: ${c.obs}`);
+    if (c.extras.length || c.qty > 1) L.push(`   Subtotal do item: ${brl(unit(c) * c.qty)}`);
+    L.push('');
   });
-  L.push('');
+  L.push(LINE, '');
   if (ent){
-    const end = [$('cRua').value.trim(), $('cNum').value.trim()].filter(Boolean).join(', ');
-    L.push('*Entrega*');
-    if (end) L.push(end + (b ? ' · ' + b.n : ''));
-    else if (b) L.push(b.n);
-    if ($('cComp').value.trim()) L.push($('cComp').value.trim());
-  } else L.push('*Retirada no balcão*');
+    L.push('▶️ *DADOS PARA ENTREGA*', '');
+    if (nome) L.push('Nome: ' + nome);
+    const rua = $('cRua').value.trim(), num = $('cNum').value.trim();
+    if (rua) L.push('Endereço: ' + rua + (num ? ', nº ' + num : ''));
+    if (b) L.push('Bairro: ' + b.n);
+    if ($('cComp').value.trim()) L.push('Complemento: ' + $('cComp').value.trim());
+    L.push('');
+    L.push('Taxa de entrega: ' + (!b ? 'a confirmar' : b.t == null ? 'a combinar' : brl(f)));
+    L.push('🕙 Tempo estimado: 40 a 60 min');
+  } else {
+    L.push('▶️ *RETIRADA NO BALCÃO*', '');
+    if (nome) L.push('Nome: ' + nome);
+    L.push('🕙 Pronto em aprox. 20 a 30 min');
+  }
   L.push('');
-  let p = '*Pagamento:* ' + pag();
-  if (pag() === 'Dinheiro' && $('cTroco').value.trim()) p += ', troco para R$ ' + $('cTroco').value.trim();
-  L.push(p);
-  if ($('cObs').value.trim()) L.push('*Observação:* ' + $('cObs').value.trim());
-  L.push('');
+  L.push('▶️ *PAGAMENTO*', '');
+  let pg = pag();
+  if (pg === 'Dinheiro') pg += $('cTroco').value.trim() ? ' (troco para R$ ' + $('cTroco').value.trim() + ')' : ' (sem troco)';
+  L.push(pg);
+  if ($('cObs').value.trim()) L.push('', '📝 *Observação:* ' + $('cObs').value.trim());
+  L.push('', LINE);
   L.push('Subtotal: ' + brl(subtotal()));
   if (ent) L.push('Entrega: ' + (!b ? 'a confirmar' : b.t == null ? 'a combinar' : brl(f)));
-  L.push('*Total: ' + brl(subtotal() + f) + '*');
+  L.push('▶️ *TOTAL: ' + brl(subtotal() + f) + '*');
+  L.push(LINE);
   return L.join('\n');
 };
 function validOrder(){
