@@ -261,6 +261,60 @@ if (!reduce) { splitWords(h1); h1.style.animation = 'none'; }
   *,*::before,*::after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
 }
+
+/* Categorias */
+.cat-chips{position:sticky;top:calc(68px + env(safe-area-inset-top,0px));z-index:40;display:flex;gap:8px;overflow-x:auto;padding:12px 0;margin:0 0 22px;background:var(--papel);scrollbar-width:none}
+.cat-chips::-webkit-scrollbar{display:none}
+.cat-chips a{flex:none;text-decoration:none;font-weight:700;font-size:15px;padding:9px 18px;border-radius:999px;border:2px solid var(--tinta);background:var(--branco)}
+.cat-chips a:hover,.cat-chips a.on{background:var(--tinta);color:var(--papel)}
+#cards,#t-sides,#t-drinks{scroll-margin-top:150px}
+
+/* Sacola: corpo rolável e checkout */
+.drawer-body{flex:1;overflow:auto;overscroll-behavior:contain;margin-right:-8px;padding-right:8px}
+.drawer #cartList{overflow:visible;flex:none}
+.c-item small{grid-column:1/-1;color:var(--suave);font-size:14px;line-height:1.4}
+.checkout{display:flex;flex-direction:column;gap:14px;padding:6px 0 18px}
+.checkout h4{font-family:var(--f-display);font-weight:900;text-transform:uppercase;font-size:26px;margin:10px 0 0;line-height:1}
+.fld{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14.5px}
+.fld input,.fld select,.fld textarea{font:inherit;font-weight:500;font-size:16px;color:var(--tinta);background:var(--branco);border:2px solid var(--linha);border-radius:14px;padding:12px 14px;width:100%}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:none;border-color:var(--tinta)}
+.fld textarea{resize:vertical;min-height:52px}
+.fld.err input,.fld.err select{border-color:var(--brasa)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg.s3{grid-template-columns:repeat(3,1fr)}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:8px 6px;border:2px solid var(--tinta);border-radius:14px;font-weight:700;font-size:14.5px;cursor:pointer;background:var(--branco);line-height:1.2}
+.seg input:checked+label{background:var(--tinta);color:var(--papel)}
+.seg input:focus-visible+label{outline:3px solid var(--brasa);outline-offset:2px}
+.row2{display:grid;grid-template-columns:1fr 110px;gap:10px}
+.fee-note{font-size:13.5px;color:var(--suave);font-weight:500}
+.sub{display:flex;flex-direction:column;gap:2px;font-size:14.5px;color:var(--suave);font-weight:600}
+.sub div{display:flex;justify-content:space-between}
+
+#copyOrder{padding:6px;border:0;background:none;text-decoration:underline;font-size:14.5px;font-weight:600}
+#copyOrder:hover{transform:none}
+
+/* Personalizar lanche */
+.sheet-scrim{position:fixed;inset:0;background:var(--tinta);opacity:.6;z-index:92}
+.sheet{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(520px,100vw);max-height:92vh;background:var(--papel);z-index:93;border-radius:26px 26px 0 0;display:flex;flex-direction:column;overflow:hidden;animation:sheetUp .4s cubic-bezier(.2,1,.3,1);padding-bottom:env(safe-area-inset-bottom,0px)}
+@keyframes sheetUp{from{transform:translate(-50%,100%)}}
+@media (min-width:700px){.sheet{bottom:auto;top:50%;transform:translate(-50%,-50%);border-radius:26px;animation:none}}
+.sheet-scroll{overflow:auto;overscroll-behavior:contain}
+.sheet-photo{aspect-ratio:16/10;background:var(--tinta);overflow:hidden}
+.sheet-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.sheet-body{padding:20px 22px 8px;display:flex;flex-direction:column;gap:10px}
+.sheet-body h3{font-size:40px}
+.sheet-body>p{color:var(--suave);font-size:15.5px}
+.opts{border:0;padding:0;margin:8px 0 0;display:flex;flex-direction:column;gap:8px}
+.opts legend{font-family:var(--f-display);font-weight:900;text-transform:uppercase;font-size:24px;margin-bottom:8px}
+.opt{display:flex;align-items:center;gap:12px;padding:12px 14px;border:2px solid var(--linha);border-radius:14px;background:var(--branco);cursor:pointer;font-weight:600}
+.opt input{width:22px;height:22px;accent-color:var(--brasa);flex:none}
+.opt span{flex:1}
+.opt em{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums}
+.opt:has(input:checked){border-color:var(--tinta)}
+.sheet-foot{display:flex;gap:12px;align-items:center;padding:14px 22px 18px;border-top:2px solid var(--tinta);background:var(--papel)}
+.sheet-foot .btn{flex:1}
+.sheet-close{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;border:0;background:var(--papel);font-size:26px;line-height:1;font-weight:700;box-shadow:0 6px 16px rgba(18,10,7,.3)}
 </style>
 
 <header class="nav">
@@ -304,6 +358,11 @@ if (!reduce) { splitWords(h1); h1.style.animation = 'none'; }
         <h2>Smash Burgers</h2>
         <p>Blend de fraldinha e acém moído todo dia, prensado na chapa na hora do pedido.</p>
       </div>
+      <nav class="cat-chips" aria-label="Categorias do cardápio">
+        <a href="#cards">Smash burgers</a>
+        <a href="#t-sides">Acompanhamentos</a>
+        <a href="#t-drinks">Bebidas</a>
+      </nav>
       <div class="cards" id="cards"></div>
       <div class="extras">
         <section aria-labelledby="t-sides">
@@ -379,19 +438,65 @@ if (!reduce) { splitWords(h1); h1.style.animation = 'none'; }
 <div class="scrim" id="scrim" hidden></div>
 <aside class="drawer" id="drawer" hidden aria-label="Sacola de pedidos">
   <div class="drawer-head"><h3>Sua sacola</h3><button class="close-btn" id="drawerClose" type="button">Fechar</button></div>
-  <ul id="cartList"></ul>
-  <p class="empty" id="cartEmpty">Sua sacola está vazia.</p>
+  <div class="drawer-body">
+    <ul id="cartList"></ul>
+    <p class="empty" id="cartEmpty">Sua sacola está vazia.</p>
+    <form class="checkout" id="checkout" hidden novalidate>
+      <h4>Seus dados</h4>
+      <label class="fld" id="fName"><span>Seu nome</span><input id="cName" autocomplete="name" placeholder="Como podemos te chamar?"></label>
+      <h4>Como você quer receber?</h4>
+      <div class="seg" role="radiogroup" aria-label="Forma de receber">
+        <input type="radio" name="modo" id="mEnt" value="entrega" checked><label for="mEnt">Entrega</label>
+        <input type="radio" name="modo" id="mRet" value="retirada"><label for="mRet">Retirar no balcão</label>
+      </div>
+      <div id="entregaBox" style="display:flex;flex-direction:column;gap:14px">
+        <div class="row2">
+          <label class="fld" id="fRua"><span>Rua</span><input id="cRua" autocomplete="address-line1" placeholder="Nome da rua"></label>
+          <label class="fld" id="fNum"><span>Número</span><input id="cNum" inputmode="numeric" placeholder="Nº"></label>
+        </div>
+        <label class="fld" id="fBairro"><span>Bairro</span><select id="cBairro"><option value="">Escolha o bairro</option></select></label>
+        <label class="fld"><span>Complemento ou referência</span><input id="cComp" placeholder="Apto, bloco, perto de..."></label>
+        <p class="fee-note" id="feeNote"></p>
+      </div>
+      <h4>Pagamento</h4>
+      <div class="seg s3" role="radiogroup" aria-label="Forma de pagamento">
+        <input type="radio" name="pag" id="pPix" value="Pix" checked><label for="pPix">Pix</label>
+        <input type="radio" name="pag" id="pCar" value="Cartão na entrega"><label for="pCar">Cartão</label>
+        <input type="radio" name="pag" id="pDin" value="Dinheiro"><label for="pDin">Dinheiro</label>
+      </div>
+      <label class="fld" id="trocoBox" hidden><span>Troco para quanto?</span><input id="cTroco" inputmode="decimal" placeholder="Ex.: 50 (deixe vazio se não precisar)"></label>
+      <label class="fld"><span>Observação do pedido</span><textarea id="cObs" rows="2" placeholder="Alguma coisa que a gente precisa saber?"></textarea></label>
+    </form>
+  </div>
   <div class="drawer-foot">
+    <div class="sub" id="cartSub" hidden><div><span>Subtotal</span><span id="subVal"></span></div><div><span>Entrega</span><span id="feeVal"></span></div></div>
     <div class="total"><span>Total</span><strong id="cartTotal">R$ 0,00</strong></div>
     <a class="btn btn-dark" id="sendOrder" href="https://wa.me/5547992088468" target="_blank" rel="noopener">Enviar pedido no WhatsApp</a>
     <button class="btn btn-line" id="copyOrder" type="button">Copiar pedido</button>
-    <p class="demo-note">O pedido abre no WhatsApp já escrito, é só enviar.</p>
+    <p class="demo-note">O pedido chega pronto e organizado no WhatsApp, é só enviar.</p>
   </div>
 </aside>
 <a class="wa-float" href="https://wa.me/5547992088468?text=Ol%C3%A1%2C%20quero%20fazer%20um%20pedido%21" target="_blank" rel="noopener" aria-label="Pedir pelo WhatsApp">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.2 3.6c-.6.5-1.3.1-1.3-.6V16A2.5 2.5 0 0 1 4 13.5z" fill="currentColor"/><circle cx="8.5" cy="9.5" r="1.3" fill="var(--brasa)"/><circle cx="12" cy="9.5" r="1.3" fill="var(--brasa)"/><circle cx="15.5" cy="9.5" r="1.3" fill="var(--brasa)"/></svg>
   <span>Pedir</span>
 </a>
+<div class="sheet-scrim" id="sheetScrim" hidden></div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet-scroll">
+    <div class="sheet-photo"><img id="sheetImg" alt=""></div>
+    <div class="sheet-body">
+      <h3 id="sheetTitle"></h3>
+      <p id="sheetDesc"></p>
+      <fieldset class="opts"><legend>Turbine seu smash</legend><div id="sheetExtras" style="display:flex;flex-direction:column;gap:8px"></div></fieldset>
+      <label class="fld" style="margin-top:8px"><span>Alguma observação?</span><textarea id="sheetObs" rows="2" placeholder="Ex.: sem cebola, carne bem passada"></textarea></label>
+    </div>
+  </div>
+  <div class="sheet-foot">
+    <span class="qty" id="sheetQty"><button type="button" data-q="-1" aria-label="Diminuir">−</button><span id="sheetQtyN">1</span><button type="button" data-q="1" aria-label="Aumentar">+</button></span>
+    <button class="btn btn-dark" id="sheetAdd" type="button">Adicionar</button>
+  </div>
+  <button class="sheet-close" id="sheetClose" type="button" aria-label="Fechar">×</button>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -457,7 +562,9 @@ document.getElementById('sides').innerHTML = SIDES.map(small).join('');
 document.getElementById('drinks').innerHTML = DRINKS.map(small).join('');
 document.getElementById('cardapio').addEventListener('click', e => {
   const b = e.target.closest('[data-id]'); if (!b) return;
-  const m = ALL[b.dataset.id]; addToCart(m.n, m.p);
+  const m = ALL[b.dataset.id];
+  if (b.classList.contains('add-btn')) { openSheet(m, b); return; }
+  addToCart(m.n, m.p);
   flyToBag(b, m.img);
   b.classList.add('done'); const old = b.textContent;
   if (b.classList.contains('add-btn')) b.textContent = 'Adicionado';
@@ -525,19 +632,138 @@ fitAnat(); onScroll();
 let cart = [];
 const bagCount = document.getElementById('bagCount'), drawer = document.getElementById('drawer'), scrim = document.getElementById('scrim');
 const list = document.getElementById('cartList'), empty = document.getElementById('cartEmpty');
-function addToCart(name, price){
-  const it = cart.find(c => c.name === name);
-  it ? it.qty++ : cart.push({name, price, qty:1});
+const ZAP = '5547992088468';
+const EXTRAS = [
+  {n:'Bacon crocante', p:4},
+  {n:'Cheddar extra', p:3},
+  {n:'Carne extra 90g', p:8},
+  {n:'Cebola caramelizada', p:3}
+];
+const BAIRROS = [
+  {n:'Centro', t:5},
+  {n:'Jardim das Flores', t:6},
+  {n:'Vila Nova', t:6},
+  {n:'Bela Vista', t:8},
+  {n:'Outro bairro', t:null}
+];
+const $ = id => document.getElementById(id);
+const unit = c => c.price + c.extras.reduce((t, x) => t + x.p, 0);
+const subtotal = () => cart.reduce((t, c) => t + unit(c) * c.qty, 0);
+function addToCart(name, price, extras = [], obs = '', qty = 1){
+  const key = [name, extras.map(x => x.n).join('+'), obs].join('|');
+  const it = cart.find(c => c.key === key);
+  it ? it.qty += qty : cart.push({key, name, price, extras, obs, qty});
   updateCart(); toast(`${name} adicionado à sacola`);
   setTimeout(() => { bagCount.classList.remove('pop'); void bagCount.offsetWidth; bagCount.classList.add('pop'); }, reduce ? 0 : 780);
 }
-const orderText = () => ['Olá! Quero fazer este pedido na Brasa Bruta:', ...cart.map(c => `${c.qty}x ${c.name}: ${brl(c.price * c.qty)}`), 'Total: ' + brl(cart.reduce((t, c) => t + c.price * c.qty, 0))].join('\n');
+
+/* Personalizar lanche */
+const sheet = $('sheet'), sheetScrim = $('sheetScrim');
+let sheetItem = null, sheetFrom = null, sheetQ = 1;
+$('sheetExtras').innerHTML = EXTRAS.map((x, i) => `<label class="opt"><input type="checkbox" data-x="${i}"><span>${x.n}</span><em>+ ${brl(x.p)}</em></label>`).join('');
+function sheetTotal(){
+  const ex = [...sheet.querySelectorAll('[data-x]:checked')].reduce((t, el) => t + EXTRAS[+el.dataset.x].p, 0);
+  $('sheetAdd').textContent = `Adicionar  ${brl((sheetItem.p + ex) * sheetQ)}`;
+}
+function openSheet(m, from){
+  sheetItem = m; sheetFrom = from; sheetQ = 1;
+  $('sheetImg').src = m.img; $('sheetImg').alt = m.n;
+  $('sheetTitle').textContent = m.n; $('sheetDesc').textContent = m.d;
+  sheet.querySelectorAll('[data-x]').forEach(el => el.checked = false);
+  $('sheetObs').value = ''; $('sheetQtyN').textContent = '1';
+  sheetTotal();
+  sheet.hidden = false; sheetScrim.hidden = false; $('sheetClose').focus();
+}
+function closeSheet(){ sheet.hidden = true; sheetScrim.hidden = true; if (sheetFrom) sheetFrom.focus(); }
+sheet.addEventListener('change', e => { if (e.target.matches('[data-x]')) sheetTotal(); });
+$('sheetQty').addEventListener('click', e => {
+  const b = e.target.closest('[data-q]'); if (!b) return;
+  sheetQ = Math.max(1, sheetQ + +b.dataset.q); $('sheetQtyN').textContent = sheetQ; sheetTotal();
+});
+$('sheetAdd').addEventListener('click', () => {
+  const ex = [...sheet.querySelectorAll('[data-x]:checked')].map(el => EXTRAS[+el.dataset.x]);
+  addToCart(sheetItem.n, sheetItem.p, ex, $('sheetObs').value.trim(), sheetQ);
+  const from = sheetFrom; closeSheet();
+  if (from){
+    flyToBag(from, sheetItem.img);
+    from.classList.add('done'); from.textContent = 'Adicionado';
+    setTimeout(() => { from.classList.remove('done'); from.textContent = 'Adicionar'; }, 1200);
+  }
+});
+$('sheetClose').addEventListener('click', closeSheet);
+sheetScrim.addEventListener('click', closeSheet);
+
+/* Checkout */
+$('cBairro').innerHTML += BAIRROS.map((b, i) => `<option value="${i}">${b.n}${b.t != null ? ' (entrega ' + brl(b.t) + ')' : ' (taxa a combinar)'}</option>`).join('');
+const modo = () => document.querySelector('input[name="modo"]:checked').value;
+const pag = () => document.querySelector('input[name="pag"]:checked').value;
+const bairro = () => $('cBairro').value === '' ? null : BAIRROS[+$('cBairro').value];
+const fee = () => modo() === 'entrega' && bairro() && bairro().t != null ? bairro().t : 0;
+function syncCheckout(){
+  const ent = modo() === 'entrega';
+  $('entregaBox').style.display = ent ? 'flex' : 'none';
+  $('trocoBox').hidden = pag() !== 'Dinheiro';
+  const b = bairro();
+  $('feeNote').textContent = !ent ? '' : !b ? 'Escolha o bairro para ver a taxa de entrega.' : b.t == null ? 'A taxa de entrega para o seu bairro é combinada pelo WhatsApp.' : `Taxa de entrega para ${b.n}: ${brl(b.t)}`;
+  updateTotals();
+}
+document.getElementById('checkout').addEventListener('change', syncCheckout);
+document.getElementById('checkout').addEventListener('input', e => { e.target.closest('.fld')?.classList.remove('err'); updateTotals(); });
+function updateTotals(){
+  const sub = subtotal(), f = fee(), ent = modo() === 'entrega';
+  $('cartSub').hidden = !cart.length || !ent;
+  $('subVal').textContent = brl(sub);
+  $('feeVal').textContent = !ent ? '' : !bairro() ? 'escolha o bairro' : bairro().t == null ? 'a combinar' : brl(f);
+  $('cartTotal').textContent = brl(sub + f);
+  $('sendOrder').href = 'https://wa.me/' + ZAP + '?text=' + encodeURIComponent(cart.length ? orderText() : 'Olá, quero fazer um pedido!');
+}
+const orderText = () => {
+  const ent = modo() === 'entrega', b = bairro(), f = fee();
+  const L = ['*Novo pedido: Brasa Bruta*', ''];
+  if ($('cName').value.trim()) L.push('*Cliente:* ' + $('cName').value.trim(), '');
+  L.push('*Itens*');
+  cart.forEach(c => {
+    L.push(`${c.qty}x ${c.name}: ${brl(unit(c) * c.qty)}`);
+    c.extras.forEach(x => L.push(`   + ${x.n}`));
+    if (c.obs) L.push(`   Obs.: ${c.obs}`);
+  });
+  L.push('');
+  if (ent){
+    const end = [$('cRua').value.trim(), $('cNum').value.trim()].filter(Boolean).join(', ');
+    L.push('*Entrega*');
+    if (end) L.push(end + (b ? ' · ' + b.n : ''));
+    else if (b) L.push(b.n);
+    if ($('cComp').value.trim()) L.push($('cComp').value.trim());
+  } else L.push('*Retirada no balcão*');
+  L.push('');
+  let p = '*Pagamento:* ' + pag();
+  if (pag() === 'Dinheiro' && $('cTroco').value.trim()) p += ', troco para R$ ' + $('cTroco').value.trim();
+  L.push(p);
+  if ($('cObs').value.trim()) L.push('*Observação:* ' + $('cObs').value.trim());
+  L.push('');
+  L.push('Subtotal: ' + brl(subtotal()));
+  if (ent) L.push('Entrega: ' + (!b ? 'a confirmar' : b.t == null ? 'a combinar' : brl(f)));
+  L.push('*Total: ' + brl(subtotal() + f) + '*');
+  return L.join('\n');
+};
+function validOrder(){
+  const req = [['cName','fName']];
+  if (modo() === 'entrega') req.push(['cRua','fRua'], ['cNum','fNum'], ['cBairro','fBairro']);
+  const miss = req.filter(([i]) => !$(i).value.trim());
+  miss.forEach(([, f]) => $(f).classList.add('err'));
+  if (miss.length){ $(miss[0][0]).focus(); toast('Preencha os dados para enviar o pedido'); return false; }
+  return true;
+}
+$('sendOrder').addEventListener('click', e => {
+  if (!cart.length){ e.preventDefault(); toast('Adicione um item à sacola primeiro'); return; }
+  if (!validOrder()) e.preventDefault();
+});
 function updateCart(){
   bagCount.textContent = cart.reduce((t, c) => t + c.qty, 0);
   empty.hidden = cart.length > 0;
-  list.innerHTML = cart.map((c, i) => `<li class="c-item"><b>${c.name}</b><span class="c-price">${brl(c.price * c.qty)}</span><span class="qty"><button type="button" data-i="${i}" data-a="-1" aria-label="Diminuir">−</button>${c.qty}<button type="button" data-i="${i}" data-a="1" aria-label="Aumentar">+</button></span></li>`).join('');
-  document.getElementById('cartTotal').textContent = brl(cart.reduce((t, c) => t + c.price * c.qty, 0));
-  document.getElementById('sendOrder').href = 'https://wa.me/5547992088468?text=' + encodeURIComponent(cart.length ? orderText() : 'Olá, quero fazer um pedido!');
+  $('checkout').hidden = !cart.length;
+  list.innerHTML = cart.map((c, i) => `<li class="c-item"><b>${c.name}</b><span class="c-price">${brl(unit(c) * c.qty)}</span>${c.extras.length || c.obs ? `<small>${c.extras.map(x => '+ ' + x.n).join('<br>')}${c.extras.length && c.obs ? '<br>' : ''}${c.obs ? 'Obs.: ' + c.obs.replace(/[<>&]/g, '') : ''}</small>` : ''}<span class="qty"><button type="button" data-i="${i}" data-a="-1" aria-label="Diminuir">−</button>${c.qty}<button type="button" data-i="${i}" data-a="1" aria-label="Aumentar">+</button></span></li>`).join('');
+  syncCheckout();
 }
 list.addEventListener('click', e => {
   const b = e.target.closest('button[data-a]'); if (!b) return;
@@ -550,7 +776,7 @@ function closeDrawer(){ drawer.hidden = true; scrim.hidden = true; document.getE
 document.getElementById('bagBtn').addEventListener('click', openDrawer);
 document.getElementById('drawerClose').addEventListener('click', closeDrawer);
 scrim.addEventListener('click', closeDrawer);
-addEventListener('keydown', e => { if (e.key === 'Escape' && !drawer.hidden) closeDrawer(); });
+addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (!sheet.hidden) closeSheet(); else if (!drawer.hidden) closeDrawer(); });
 
 function copyText(text, done){
   const fallback = () => {
